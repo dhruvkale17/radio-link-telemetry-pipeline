@@ -112,14 +112,11 @@ Published every `GATEWAY_STATUS_INTERVAL_SEC` (default `5.0s`):
 
 ---
 
-## Dashboard Screenshots
+## Dashboard Screenshot
 
-Place your captured Grafana screenshots in [`docs/screenshots/`](docs/screenshots/):
-
-```markdown
 ![Live Radio Link Dashboard](docs/screenshots/dashboard_overview.png)
-![Degradation Event](docs/screenshots/degradation_burst.png)
-```
+
+*Auto-provisioned Grafana dashboard showing live KPIs, correlated RF degradation bursts dipping below the `5 dB` SINR threshold (red zone), throughput drops, latency/packet-loss spikes, and cumulative gateway packet health (`received` vs. `dropped`).*
 
 ---
 

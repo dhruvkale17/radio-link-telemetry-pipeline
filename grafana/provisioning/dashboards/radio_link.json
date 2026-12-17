@@ -50,7 +50,7 @@
       "id": 1,
       "options": {
         "colorMode": "background",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "center",
         "orientation": "auto",
         "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
@@ -59,7 +59,7 @@
       "targets": [
         {
           "datasource": { "type": "influxdb", "uid": "influxdb-radio" },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"radio_metrics\" and r._field == \"sinr_db\" and r.device_id =~ /^${device_id:regex}$/)\n  |> yield(name: \"SINR\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"radio_metrics\" and r._field == \"sinr_db\" and r.device_id =~ /^${device_id:regex}$/)\n  |> last()\n  |> yield(name: \"SINR\")",
           "refId": "A"
         }
       ],
@@ -89,7 +89,7 @@
       "id": 2,
       "options": {
         "colorMode": "background",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "center",
         "orientation": "auto",
         "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
@@ -98,7 +98,7 @@
       "targets": [
         {
           "datasource": { "type": "influxdb", "uid": "influxdb-radio" },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"radio_metrics\" and r._field == \"rsrp_dbm\" and r.device_id =~ /^${device_id:regex}$/)\n  |> yield(name: \"RSRP\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"radio_metrics\" and r._field == \"rsrp_dbm\" and r.device_id =~ /^${device_id:regex}$/)\n  |> last()\n  |> yield(name: \"RSRP\")",
           "refId": "A"
         }
       ],
@@ -128,7 +128,7 @@
       "id": 3,
       "options": {
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "center",
         "orientation": "auto",
         "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
@@ -137,7 +137,7 @@
       "targets": [
         {
           "datasource": { "type": "influxdb", "uid": "influxdb-radio" },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"radio_metrics\" and r._field == \"throughput_mbps\" and r.device_id =~ /^${device_id:regex}$/)\n  |> yield(name: \"Throughput\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"radio_metrics\" and r._field == \"throughput_mbps\" and r.device_id =~ /^${device_id:regex}$/)\n  |> last()\n  |> yield(name: \"Throughput\")",
           "refId": "A"
         }
       ],
@@ -167,7 +167,7 @@
       "id": 4,
       "options": {
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "center",
         "orientation": "auto",
         "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
@@ -176,7 +176,7 @@
       "targets": [
         {
           "datasource": { "type": "influxdb", "uid": "influxdb-radio" },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"radio_metrics\" and r._field == \"latency_ms\" and r.device_id =~ /^${device_id:regex}$/)\n  |> yield(name: \"Latency\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"radio_metrics\" and r._field == \"latency_ms\" and r.device_id =~ /^${device_id:regex}$/)\n  |> last()\n  |> yield(name: \"Latency\")",
           "refId": "A"
         }
       ],
@@ -217,7 +217,7 @@
       "targets": [
         {
           "datasource": { "type": "influxdb", "uid": "influxdb-radio" },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"radio_metrics\" and r._field == \"packet_loss_pct\" and r.device_id =~ /^${device_id:regex}$/)\n  |> yield(name: \"Packet Loss\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"radio_metrics\" and r._field == \"packet_loss_pct\" and r.device_id =~ /^${device_id:regex}$/)\n  |> last()\n  |> yield(name: \"Packet Loss\")",
           "refId": "A"
         }
       ],
